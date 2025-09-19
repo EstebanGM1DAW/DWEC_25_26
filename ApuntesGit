@@ -1,0 +1,34 @@
+-- VER LA VERSION
+git --version
+-- CONFIGURAR CON GITHUB
+git config --global user.name "nombreDeGithub"
+git config --global user.gmail "correoDeGithub"
+-- PARA CAMBIAR LA RAMA PREDERTEMINADA
+git config --global init.defaultBranch main
+-- CAMBIAR COLOR DE LA INTERFAZ
+git config --global color.ui auto
+-- PARA QUE ABRA VISUAL EN SEGUNDO PLANO
+git config --global core.editor "code --wait"
+-- PARA VER LOS CAMBIOS
+git config --list
+-- PARA GENERAR UNA CLAVE SSH, SE CREAN 2 CLAVES, PUBLICA Y PRIVADA
+ssh-keygen -t ed25519 -C "correo"
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh -T git@github.com
+-- NOS MOVEMOS CON CD A LA CARPETA DE NUESTRA RAMA MAIN (aqui se llama DWEC_25_26)
+cd Documents/
+mkdir DWEC_25_26
+cd DWEC_25_26
+git init
+-- CREAMOS AQUI LOS ARCHIVOS
+echo README.md
+echo "# Tutorial git con ssh" > README.md
+-- PARA VER COMO VAN LOS ARCHIVOS
+git status -s
+-- SE AÑADEN ASI (el punto es todos, podemos poner uno en concreto)
+git add .
+-- COMITEAMOS
+git commit -m "Created README"
+-- ESPECIFICAMOS A DONDE 
+git remote add origin "direccion del repositorio"
